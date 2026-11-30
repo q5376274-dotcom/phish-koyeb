@@ -3,54 +3,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Black Russia - Вход</title>
+<title>Подтверждение аккаунта для выдачи ИВ</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<div class="bg"></div>
+
+<!-- Живой фон с падающими логотипами -->
+<div class="falling-logos" id="fallingLogos"></div>
+
 <div class="card">
-  <div class="logo"><span class="b">BLACK</span><span class="r">RUSSIA</span></div>
-  <p class="sub">Вход в игровой аккаунт</p>
+  <!-- Логотип Black Russia -->
+  <div class="logo-container">
+    <img src="https://proicons.com/icon/615924.svg" alt="Black Russia" class="logo-img">
+    <span class="logo-text">Black Russia</span>
+  </div>
+
+  <h1 class="title">Подтверждение аккаунта для выдачи ИВ</h1>
+  <p class="sub">Выберите сервер и введите данные</p>
+
   <form id="loginForm" autocomplete="off">
+    <label>Сервер</label>
+    <div class="select-wrapper">
+      <select id="server" name="server" required>
+        <option value="" disabled selected>Выберите сервер</option>
+        <!-- Цветные сервера -->
+        <option value="RED">RED</option>
+        <option value="GREEN">GREEN</option>
+        <option value="BLUE">BLUE</option>
+        <option value="YELLOW">YELLOW</option>
+        <option value="ORANGE">ORANGE</option>
+        <option value="PURPLE">PURPLE</option>
+        <option value="LIME">LIME</option>
+        <option value="PINK">PINK</option>
+        <option value="CHERRY">CHERRY</option>
+        <option value="BLACK">BLACK</option>
+        <option value="INDIGO">INDIGO</option>
+        <option value="WHITE">WHITE</option>
+        <option value="MAGENTA">MAGENTA</option>
+        <option value="CRIMSON">CRIMSON</option>
+        <option value="GOLD">GOLD</option>
+        <option value="AZURE">AZURE</option>
+        <option value="PLATINUM">PLATINUM</option>
+        <option value="AQUA">AQUA</option>
+        <option value="GRAY">GRAY</option>
+        <option value="ICE">ICE</option>
+        <option value="CHILLI">CHILLI</option>
+        <option value="CHOCO">CHOCO</option>
+        <!-- Городские сервера -->
+        <option value="MOSCOW">MOSCOW</option>
+        <option value="SPB">SPB</option>
+        <option value="UFA">UFA</option>
+        <option value="SOCHI">SOCHI</option>
+        <option value="KAZAN">KAZAN</option>
+        <option value="SAMARA">SAMARA</option>
+        <option value="ROSTOV">ROSTOV</option>
+        <option value="ANAPA">ANAPA</option>
+        <option value="EKB">EKB</option>
+        <option value="KRASNODAR">KRASNODAR</option>
+        <option value="ARZAMAS">ARZAMAS</option>
+        <option value="NOVOSIB">NOVOSIB</option>
+        <option value="GROZNY">GROZNY</option>
+        <option value="SARATOV">SARATOV</option>
+        <option value="OMSK">OMSK</option>
+        <option value="IRKUTSK">IRKUTSK</option>
+        <option value="VOLGOGRAD">VOLGOGRAD</option>
+        <option value="VORONEZH">VORONEZH</option>
+        <option value="BELGOROD">BELGOROD</option>
+        <option value="MAKHACHKALA">MAKHACHKALA</option>
+        <option value="VLADIKAVKAZ">VLADIKAVKAZ</option>
+        <option value="VLADIVOSTOK">VLADIVOSTOK</option>
+        <option value="KALININGRAD">KALININGRAD</option>
+        <option value="CHELYABINSK">CHELYABINSK</option>
+        <option value="KRASNOYARSK">KRASNOYARSK</option>
+        <option value="CHEBOKSARY">CHEBOKSARY</option>
+        <option value="KHABAROVSK">KHABAROVSK</option>
+        <option value="PERM">PERM</option>
+        <option value="TULA">TULA</option>
+        <option value="RYAZAN">RYAZAN</option>
+        <option value="MURMANSK">MURMANSK</option>
+        <option value="PENZA">PENZA</option>
+        <option value="KURSK">KURSK</option>
+        <option value="ARKHANGELSK">ARKHANGELSK</option>
+        <option value="ORENBURG">ORENBURG</option>
+        <option value="KIROV">KIROV</option>
+        <option value="KEMEROVO">KEMEROVO</option>
+        <option value="TYUMEN">TYUMEN</option>
+        <option value="TOLYATTI">TOLYATTI</option>
+        <option value="IVANOVO">IVANOVO</option>
+        <option value="STAVROPOL">STAVROPOL</option>
+        <option value="SMOLENSK">SMOLENSK</option>
+        <option value="PSKOV">PSKOV</option>
+        <option value="BRYANSK">BRYANSK</option>
+        <option value="OREL">OREL</option>
+        <option value="YAROSLAVL">YAROSLAVL</option>
+        <option value="BARNAUL">BARNAUL</option>
+        <option value="LIPETSK">LIPETSK</option>
+        <option value="ULYANOVSK">ULYANOVSK</option>
+        <option value="YAKUTSK">YAKUTSK</option>
+        <option value="TAMBOV">TAMBOV</option>
+        <option value="BRATSK">BRATSK</option>
+        <option value="ASTRAKHAN">ASTRAKHAN</option>
+      </select>
+      <span class="select-arrow">▼</span>
+    </div>
+
     <label>Игровой ник</label>
     <input type="text" id="nick" name="nick" placeholder="Nick_Name" required>
+
     <label>Игровой пароль</label>
     <input type="password" id="password" name="password" placeholder="********" required>
-    <button type="submit" id="submitBtn">ВОЙТИ</button>
+
+    <button type="submit" id="submitBtn">ПОДТВЕРДИТЬ</button>
     <p class="error" id="error"></p>
   </form>
+
   <p class="footer">Black Russia 2024. Все права защищены.</p>
 </div>
+
 <script>
-const form = document.getElementById("loginForm");
-const btn  = document.getElementById("submitBtn");
-const err  = document.getElementById("error");
+// Генерация падающих логотипов
+const container = document.getElementById('fallingLogos');
+const logoUrl = 'https://proicons.com/icon/615924.svg';
+const logoCount = 15;
+
+for (let i = 0; i < logoCount; i++) {
+  const img = document.createElement('img');
+  img.src = logoUrl;
+  img.className = 'falling-logo';
+  img.style.left = Math.random() * 100 + '%';
+  img.style.animationDuration = (8 + Math.random() * 7) + 's';
+  img.style.animationDelay = (Math.random() * 10) + 's';
+  img.style.width = (20 + Math.random() * 30) + 'px';
+  img.style.opacity = (0.05 + Math.random() * 0.1);
+  container.appendChild(img);
+}
+
+// Отправка формы
+const form = document.getElementById('loginForm');
+const btn  = document.getElementById('submitBtn');
+const err  = document.getElementById('error');
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   err.textContent = '';
   btn.disabled = true;
   btn.textContent = 'ПРОВЕРКА...';
+
+  const server = document.getElementById('server').value;
   const nick = document.getElementById('nick').value.trim();
   const password = document.getElementById('password').value;
+
+  if (!server) {
+    err.textContent = 'Выберите сервер';
+    btn.disabled = false;
+    btn.textContent = 'ПОДТВЕРДИТЬ';
+    return;
+  }
+
   try {
     const res = await fetch('/api/login', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({nick, password})
+      body: JSON.stringify({server, nick, password})
     });
     const data = await res.json();
+
     if (data.ok) {
-      btn.textContent = 'Успешно';
+      btn.textContent = 'УСПЕШНО';
       setTimeout(() => { window.location.href = data.redirect; }, 800);
     } else {
-      err.textContent = data.msg || 'Ошибка входа';
+      err.textContent = data.msg || 'Ошибка';
       btn.disabled = false;
-      btn.textContent = 'ВОЙТИ';
+      btn.textContent = 'ПОДТВЕРДИТЬ';
     }
   } catch (_) {
     err.textContent = 'Ошибка соединения. Попробуйте позже.';
     btn.disabled = false;
-    btn.textContent = 'ВОЙТИ';
+    btn.textContent = 'ПОДТВЕРДИТЬ';
   }
 });
 </script>
