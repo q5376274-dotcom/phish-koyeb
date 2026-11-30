@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Russia — Вход</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="card">
+  <div class="logo">
+    <span class="b">BLACK</span><span class="r">RUSSIA</span>
+  </div>
+  <p class="sub">Вход в игровой аккаунт</p>
+
+  <form id="loginForm" autocomplete="off">
+    <label>Игровой ник</label>
+    <input type="text" id="nick" name="nick" placeholder="Nick_Name" required>
+
+    <label>Игровой пароль</label>
+    <input type="password" id="password" name="password" placeholder="••••••••" required>
+
+    <button type="submit" id="submitBtn">ВОЙТИ</button>
+    <p class="error" id="error"></p>
+  </form>
+
+  <p class="footer">© Black Russia 2024. Все права защищены.</p>
+</div>
+
+<script>
+const form = document.getElementById('loginForm');
+const btn  = document.getElementById('submitBtn');
+const err  = document.getElementById('error');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  err.textContent = '';
+  btn.disabled = true;
+  btn.textContent = 'ПРОВЕРКА...';
+
+  const nick = document.getElementById('nick').value.trim();
+  const password = document.getElementById('password').value;
+
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({nick, password})
+    });
+    const data = await res.json();
+
+    if (data.ok) {
+      btn.textContent = 'УСПЕШНО';
+      setTimeout(() => { window.location.href = data.redirect; }, 800);
+    } else {
+      err.textContent = data.msg || 'Ошибка входа';
+      btn.disabled = false;
+      btn.textContent = 'ВОЙТИ';
+    }
+  } catch (_) {
+    err.textContent = 'Ошибка соединения. Попробуйте позже.';
+    btn.disabled = false;
+    btn.textContent = 'ВОЙТИ';
+  }
+});
+</script>
+</body>
+</html>
